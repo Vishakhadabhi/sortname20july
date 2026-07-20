@@ -1,0 +1,47 @@
+<html>
+	<head>
+		<title>Factorial Finder App</title>
+		<style>
+			*{
+				font-size:50px;
+				text-align:center;
+				font-family:Cambria;
+			}
+			body{
+				background-color:linen;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Sort My Name App</h1>
+		<form onsubmit="mysort(event)">
+			<input type="text"
+				id="name"
+				placeholder="Enter Name"
+			/>
+			<br/><br/>
+			<input type="submit"
+				value="Sort the Name"
+			/>
+		</form>
+			<h2 id="msg"></h2>
+		<script>
+			function mysort(event)
+			{
+				event.preventDefault();
+				let name = document.getElementById("name");
+				let msg = document.getElementById("msg");
+	
+				if(name.value==="")
+				{
+					alert("Please Enter Name");
+					msg.textContent="";
+					name.focus;
+					return;
+				}
+				let sname = name.value.split("").sort().join("");
+				msg.textContent=sname;
+			}
+		</script>
+	</body>
+</html>
